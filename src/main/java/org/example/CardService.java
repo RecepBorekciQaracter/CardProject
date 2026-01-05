@@ -44,7 +44,7 @@ public class CardService {
 
     public boolean updateLimit(String cardNum, BigDecimal newLimit) {
         // Cards list is empty, invalid card number or limit
-        if (cards.isEmpty() || cardNum == null || newLimit.longValue() < 0) {
+        if (cards.isEmpty() || cardNum == null || newLimit.signum() <= 0) {
             return false;
         }
 
